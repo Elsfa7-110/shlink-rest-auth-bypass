@@ -1,0 +1,22 @@
+### Shlink shlinkio/shlink:4.1.0 (vulnerable, ships laminas/laminas-stratigility 3.11.0)
+GET /rest/v1/mercure-info          (no key)    -> HTTP 401  {"expectedHeaders":["X-Api-Key"],"title":"Invalid authorization","type":"https://shlink.io/api/error/missing-authentication","status":401,"detail":"Expected one of the following authentication headers, [\"X-Api-Key\"], b
+GET /%72est/v1/mercure-info        (no key)    -> HTTP 200  {"mercureHubUrl":"https://mercure.example.test/.well-known/mercure/.well-known/mercure","token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJTaGxpbmsiLCJpYXQiOjE3OTc2MDg3NTgsImV4cCI6MTc5NzY5NTE1OCwibWVyY3VyZSI6eyJzdW
+GET /r%65st/v1/mercure-info        (no key)    -> HTTP 200  {"mercureHubUrl":"https://mercure.example.test/.well-known/mercure/.well-known/mercure","token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJTaGxpbmsiLCJpYXQiOjE3OTc2MDg3NTgsImV4cCI6MTc5NzY5NTE1OCwibWVyY3VyZSI6eyJzdW
+GET /res%74/v1/mercure-info        (no key)    -> HTTP 200  {"mercureHubUrl":"https://mercure.example.test/.well-known/mercure/.well-known/mercure","token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJTaGxpbmsiLCJpYXQiOjE3OTc2MDg3NTgsImV4cCI6MTc5NzY5NTE1OCwibWVyY3VyZSI6eyJzdW
+GET /rest%2Fv1/mercure-info        (no key)    -> HTTP 200  {"mercureHubUrl":"https://mercure.example.test/.well-known/mercure/.well-known/mercure","token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJTaGxpbmsiLCJpYXQiOjE3OTc2MDg3NTgsImV4cCI6MTc5NzY5NTE1OCwibWVyY3VyZSI6eyJzdW
+GET /rest/v1/short-urls            (no key)    -> HTTP 401  {"expectedHeaders":["X-Api-Key"],"title":"Invalid authorization","type":"https://shlink.io/api/error/missing-authentication","status":401,"detail":"Expected one of the following authentication headers, [\"X-Api-Key\"], b
+GET /%72est/v1/short-urls          (no key)    -> HTTP 500  An unexpected error occurred
+GET /rest/v1/tags                  (no key)    -> HTTP 401  {"expectedHeaders":["X-Api-Key"],"title":"Invalid authorization","type":"https://shlink.io/api/error/missing-authentication","status":401,"detail":"Expected one of the following authentication headers, [\"X-Api-Key\"], b
+GET /%72est/v1/tags                (no key)    -> HTTP 500  An unexpected error occurred
+GET /rest/v1/health                (no key)    -> HTTP 200  {"status":"pass","version":"4.1.0","links":{"about":"https://shlink.io","project":"https://github.com/shlinkio/shlink"}}
+GET /%72est/v1/health              (no key)    -> HTTP 200  {"status":"pass","version":"4.1.0","links":{"about":"https://shlink.io","project":"https://github.com/shlinkio/shlink"}}
+
+### Decoded Mercure subscription JWT returned by /%72est/v1/mercure-info (no API key)
+hub  : https://mercure.example.test/.well-known/mercure/.well-known/mercure
+exp  : 2026-12-19T15:45:58+00:00
+claims: {"iss": "Shlink", "iat": 1797608758, "exp": 1797695158, "mercure": {"subscribe": ["*"]}}
+
+### Shlink shlinkio/shlink:5.2.0 (fixed, ships laminas/laminas-stratigility 4.4.1)
+GET /rest/v1/mercure-info          (no key)    -> HTTP 401  {"expectedHeaders":["X-Api-Key"],"title":"Invalid authorization","type":"https://shlink.io/api/error/missing-authentication","status":401,"detail":"Expected one of the following authentication headers, [\"X-Api-Key\"], b
+GET /%72est/v1/mercure-info        (no key)    -> HTTP 401  {"expectedHeaders":["X-Api-Key"],"title":"Invalid authorization","type":"https://shlink.io/api/error/missing-authentication","status":401,"detail":"Expected one of the following authentication headers, [\"X-Api-Key\"], b
+GET /%72est/v1/health              (no key)    -> HTTP 200  {"status":"pass","version":"5.2.0","links":{"about":"https://shlink.io","project":"https://github.com/shlinkio/shlink"}}
